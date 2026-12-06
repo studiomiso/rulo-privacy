@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6843655087">
+<title>Join the event on RULO</title>
+<style>
+body{margin:0;background:#F3EEE3;color:#1A1A1A;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{max-width:420px;margin:0 auto;padding:64px 24px;text-align:center}
+h1{font-size:30px;margin:0 0 8px;letter-spacing:.5px}
+p{color:#8F897F;margin:0 0 26px}
+.code{font:700 30px/1 ui-monospace,Menlo,monospace;letter-spacing:6px;margin:8px 0 30px}
+a.btn{display:block;height:52px;line-height:52px;border-radius:26px;text-decoration:none;font-weight:600;margin:0 0 12px}
+.open{background:#1A1A1A;color:#F3EEE3}.get{border:1px solid #1A1A1A;color:#1A1A1A}
+.dot{display:inline-block;width:12px;height:12px;border-radius:6px;background:#F1C85B;margin-left:4px}
+small{display:block;color:#8F897F;margin-top:26px}
+</style></head><body><main>
+<h1>RULO<span class="dot"></span></h1>
+<p>You're invited to shoot on one shared film roll. The photos develop together after the event.</p>
+<div class="code" id="code"></div>
+<a class="btn open" id="open" href="#">Open in RULO</a>
+<a class="btn get" href="https://apps.apple.com/app/id6843655087">Get RULO on the App Store</a>
+<small>Don't have RULO yet? Install it, then scan the QR code again.</small>
+</main>
+<script>
+var c=(new URLSearchParams(location.search).get("c")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+document.getElementById("code").textContent=c;
+var link="rulo://join/"+c;
+document.getElementById("open").href=link;
+if(c){setTimeout(function(){location.href=link},300);}
+</script>
+</body></html>
